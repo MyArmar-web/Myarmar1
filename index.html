@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>My Armar · Անշարժ գույք Հայաստանում</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+:root {
+  --navy:     #0D1B2A;
+  --navy-mid: #162232;
+  --navy-700: #1E3045;
+  --teal:     #00A896;
+  --teal-l:   #B2EBE6;
+  --gold:     #F5A623;
+  --gold-l:   #FFF3DC;
+  --rose:     #E8445A;
+  --cream:    #F7F5F2;
+  --white:    #FFFFFF;
+  --text:     #1A1A2E;
+  --text-2:   #4A5568;
+  --text-3:   #8492A6;
+  --border:   #E2E8F0;
+  --border-2: #CBD5E0;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.07), 0 1px 2px rgba(0,0,0,.05);
+  --shadow:    0 4px 12px rgba(0,0,0,.08), 0 2px 4px rgba(0,0,0,.05);
+  --shadow-lg: 0 20px 40px rgba(0,0,0,.12), 0 8px 16px rgba(0,0,0,.06);
+  --r: 12px;
+  --r-sm: 8px;
+  --transition: all .22s cubic-bezier(.4,0,.2,1);
+  --header-h: 68px;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--cream);
+  color:var(--text);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* ── НОВЫЙ ПЕРЕЛИВАЮЩИЙСЯ ФОН ──────────────────────── */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: -2;
+  background: linear-gradient(45deg, 
+    #f7f5f2, #e8f4f8, #f0f7f4, #fdf8f0, #f5f0fa);
+  background-size: 400% 400%;
+  animation: shimmer 15s ease infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 0% 0%; }
+  25% { background-position: 100% 0%; }
+  50% { background-position: 100% 100%; }
+  75% { background-position: 0% 100%; }
+  100% { background-position: 0% 0%; }
+}
+
+/* ── UTILITIES ─────────────────────────────────────── */
+.container{max-width:1240px;margin:0 auto;padding:0 24px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}
+
+.badge{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:.3rem .75rem;border-radius:50px;
+  font-size:.72rem;font-weight:700;letter-spacing:.4px;text-transform:uppercase;
+}
+.badge-sale{background:var(--teal);color:var(--white)}
+.badge-rent{background:var(--gold);color:#7a3d00}
+
+.tag{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:.25rem .7rem;border-radius:50px;
+  font-size:.78rem;font-weight:500;
+  background:var(--cream);color:var(--text-2);
+  border:1px solid var(--border-2);
+}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:.65rem 1.4rem;border-radius:var(--r-sm);
+  font-family:inherit;font-size:.9rem;font-weight:600;
+  cursor:pointer;border:none;transition:var(--transition);
+  text-decoration:none;white-space:nowrap;
+}
+.btn-primary{background:var(--navy);color:var(--white)}
+.btn-primary:hover{background:var(--navy-700);transform:translateY(-1px);box-shadow:var(--shadow)}
+.btn-teal{background:var(--teal);color:var(--white)}
+.btn-teal:hover{background:#009b8a;transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,168,150,.3)}
+.btn-outline{background:transparent;color:var(--navy);border:1.5px solid var(--border-2)}
+.btn-outline:hover{border-color:var(--navy);background:var(--navy);color:var(--white)}
+.btn-ghost{background:rgba(255,255,255,.12);color:var(--white);border:1px solid rgba(255,255,255,.25)}
+.btn-ghost:hover{background:rgba(255,255,255,.2)}
+.btn-icon{width:40px;height:40px;padding:0;border-radius:50%}
+
+/* ── PAGE ROUTER ────────────────────────────────────── */
+.page{display:none}
+.page.active{display:block}
+
+/* ── HEADER ─────────────────────────────────────────── */
+header{
+  position:sticky;top:0;z-index:900;
+  background:rgba(13,27,42,.97);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border-bottom:1px solid rgba(255,255,255,.08);
+  height:var(--header-h);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  height:100%;gap:2rem;
+}
+
+.logo{
+  display:flex;align-items:center;gap:10px;
+  color:var(--white);text-decoration:none;
+  font-size:1.4rem;font-weight:800;letter-spacing:-.5px;
+  white-space:nowrap;
+}
+.logo-mark{
+  width:36px;height:36px;
+  background:var(--teal);border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.95rem;color:var(--white);
+}
+
+nav{display:flex;align-items:center;gap:.25rem;list-style:none}
+nav a{
+  padding:.45rem .8rem;border-radius:var(--r-sm);
+  color:rgba(255,255,255,.7);text-decoration:none;
+  font-size:.875rem;font-weight:500;
+  transition:var(--transition);white-space:nowrap;
+}
+nav a:hover,nav a.active{color:var(--white);background:rgba(255,255,255,.1)}
+
+.header-actions{display:flex;align-items:center;gap:.5rem}
+
+.currency-sel{
+  padding:.4rem .7rem;border-radius:var(--r-sm);
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);
+  color:var(--white);font-size:.82rem;font-weight:500;
+  cursor:pointer;transition:var(--transition);
+}
+.currency-sel:hover{background:rgba(255,255,255,.15)}
+.currency-sel option{background:var(--navy);color:var(--white)}
+
+.lang-wrap{display:flex;gap:3px}
+.lang-btn{
+  padding:.35rem .6rem;border-radius:6px;
+  background:transparent;border:1px solid rgba(255,255,255,.15);
+  color:rgba(255,255,255,.65);font-size:.78rem;font-weight:600;
+  cursor:pointer;transition:var(--transition);
+}
+.lang-btn.active{background:var(--teal);border-color:var(--teal);color:var(--white)}
+.lang-btn:hover:not(.active){background:rgba(255,255,255,.1);color:var(--white)}
+
+.mobile-toggle{
+  display:none;background:none;border:none;
+  color:var(--white);font-size:1.3rem;cursor:pointer;padding:.5rem;
+}
+
+/* ── HERO С НОВЫМ ФОНОМ ЕРЕВАНА ────────────────────── */
+.hero{
+  position:relative;min-height:88vh;
+  display:flex;align-items:center;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  /* НОВАЯ КАРТИНКА: Панорама Еревана с Араратом */
+  background-image:url(https://mlsfctkzgduq.i.optimole.com/cb:B-EB.47e68/w:1619/h:1080/q:mauto/f:best/https://frenchbaroudeur.com/wp-content/uploads/2026/01/Armenie-Yerevan-08-2023-917-scaled.jpg);
+  background-size:cover;background-position:center center;
+  background-repeat: no-repeat;
+  filter: brightness(.65) saturate(1.2);
+  /* Убираем background-attachment: fixed для надежности */
+}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(105deg,rgba(13,27,42,.80) 30%,rgba(13,27,42,.25) 100%);
+}
+.hero-content{
+  position:relative;z-index:2;
+  padding:6rem 0 8rem;
+  color:var(--white);
+  width:100%;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(0,168,150,.2);border:1px solid rgba(0,168,150,.4);
+  padding:.4rem 1rem;border-radius:50px;
+  font-size:.8rem;font-weight:600;color:var(--teal-l);
+  letter-spacing:.5px;text-transform:uppercase;
+  margin-bottom:1.5rem;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.5rem,5vw,4.2rem);
+  line-height:1.15;margin-bottom:1.25rem;
+  font-weight:800;
+}
+.hero h1 em{
+  font-style:normal;
+  -webkit-text-stroke:1px rgba(255,255,255,.5);
+  color:transparent;
+}
+.hero-sub{
+  font-size:1.1rem;max-width:520px;
+  color:rgba(255,255,255,.8);margin-bottom:2.5rem;
+  line-height:1.7;font-weight:400;
+}
+.hero-ctas{display:flex;gap:.75rem;flex-wrap:wrap}
+
+.hero-stats{
+  display:flex;gap:1px;
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:var(--r);overflow:hidden;
+  margin-top:3.5rem;width:max-content;
+}
+.hero-stat{
+  padding:1.1rem 1.8rem;
+  display:flex;flex-direction:column;gap:3px;
+  border-right:1px solid rgba(255,255,255,.1);
+}
+.hero-stat:last-child{border-right:none}
+.hero-stat-n{font-size:1.6rem;font-weight:800;color:var(--teal-l)}
+.hero-stat-l{font-size:.75rem;font-weight:500;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.5px}
+
+/* ── SEARCH BAR ─────────────────────────────────────── */
+.search-float{
+  margin-top:-60px;position:relative;z-index:20;
+  margin-bottom:4rem;
+}
+.search-card{
+  background:var(--white);border-radius:var(--r);
+  box-shadow:var(--shadow-lg);
+  padding:1.75rem 2rem;
+  border:1px solid var(--border);
+}
+.search-label{
+  font-size:.85rem;font-weight:700;color:var(--text);
+  margin-bottom:1.25rem;display:flex;align-items:center;gap:.5rem;
+}
+.search-label i{color:var(--teal)}
+
+.filters{
+  display:grid;
+  grid-template-columns:repeat(5,1fr) auto;
+  gap:.75rem;align-items:end;
+}
+.filter-group label{
+  display:block;margin-bottom:.35rem;
+  font-size:.72rem;font-weight:700;
+  color:var(--text-3);text-transform:uppercase;letter-spacing:.6px;
+}
+.filter-group select,.filter-group input{
+  width:100%;padding:.65rem .9rem;
+  border:1.5px solid var(--border);border-radius:var(--r-sm);
+  font-family:inherit;font-size:.875rem;
+  background:var(--white);color:var(--text);
+  transition:var(--transition);appearance:none;
+}
+.filter-group select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238492a6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+.filter-group select:focus,.filter-group input:focus{
+  outline:none;border-color:var(--teal);
+  box-shadow:0 0 0 3px rgba(0,168,150,.12);
+}
+.search-count{
+  margin-top:.6rem;font-size:.82rem;color:var(--teal);font-weight:600;
+  min-height:20px;text-align:right;
+}
+
+/* ── SECTION HEADER ──────────────────────────────────── */
+.section-head{
+  display:flex;align-items:baseline;justify-content:space-between;
+  margin-bottom:2rem;gap:1rem;
+}
+.section-head h2{
+  font-family:'Playfair Display',serif;
+  font-size:1.9rem;font-weight:800;
+  letter-spacing:-.5px;
+}
+.section-head .count{
+  font-size:.875rem;font-weight:600;color:var(--text-2);
+  background:var(--cream);padding:.3rem .8rem;
+  border-radius:50px;border:1px solid var(--border-2);
+  white-space:nowrap;
+}
+
+/* ── PROPERTY GRID ───────────────────────────────────── */
+.prop-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(340px,1fr));
+  gap:1.25rem;
+}
+
+.prop-card{
+  background:var(--white);border-radius:var(--r);
+  box-shadow:var(--shadow-sm);
+  border:1px solid var(--border);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:var(--transition);cursor:pointer;
+}
+.prop-card:hover{
+  box-shadow:var(--shadow-lg);
+  transform:translateY(-4px);
+  border-color:var(--border-2);
+}
+.prop-img{
+  height:210px;
+  background-size:cover;background-position:center;
+  position:relative;overflow:hidden;
+}
+.prop-img::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.35) 0%,transparent 50%);
+}
+.prop-img-actions{
+  position:absolute;top:12px;right:12px;z-index:1;
+  display:flex;gap:6px;
+}
+.fav-btn{
+  width:34px;height:34px;border-radius:50%;
+  background:rgba(0,0,0,.4);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.2);
+  color:var(--white);font-size:.9rem;
+  cursor:pointer;transition:var(--transition);
+  display:flex;align-items:center;justify-content:center;
+}
+.fav-btn:hover,.fav-btn.active{background:var(--rose);border-color:var(--rose)}
+.prop-badge-wrap{
+  position:absolute;bottom:12px;left:12px;z-index:1;
+  display:flex;gap:5px;flex-wrap:wrap;
+}
+.prop-body{padding:1.25rem 1.5rem;flex:1;display:flex;flex-direction:column}
+.prop-price{
+  font-size:1.55rem;font-weight:800;color:var(--navy);
+  letter-spacing:-.5px;margin-bottom:.3rem;
+}
+.prop-title{
+  font-size:1rem;font-weight:600;color:var(--text);
+  margin-bottom:.5rem;line-height:1.35;
+}
+.prop-loc{
+  display:flex;align-items:center;gap:5px;
+  font-size:.82rem;color:var(--text-3);margin-bottom:1rem;
+}
+.prop-loc i{color:var(--teal);font-size:.8rem}
+.prop-feats{
+  display:flex;gap:1rem;flex-wrap:wrap;
+  padding:.9rem 0;
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  margin-bottom:1rem;
+  font-size:.82rem;color:var(--text-2);
+}
+.feat{display:flex;align-items:center;gap:4px}
+.feat i{color:var(--teal);font-size:.75rem}
+.prop-footer{margin-top:auto;display:flex;gap:.6rem}
+
+/* ── EMPTY STATE ─────────────────────────────────────── */
+.empty{
+  grid-column:1/-1;
+  text-align:center;padding:5rem 2rem;color:var(--text-3);
+}
+.empty i{font-size:3rem;margin-bottom:1.25rem;opacity:.3}
+.empty h3{font-size:1.2rem;font-weight:600;color:var(--text-2);margin-bottom:.5rem}
+
+/* ── DETAIL PAGE ─────────────────────────────────────── */
+#page-detail{background:var(--cream)}
+.detail-hero{
+  height:480px;
+  background-size:cover;background-position:center;
+  position:relative;
+}
+.detail-hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(13,27,42,.7) 0%,rgba(13,27,42,.1) 60%);
+}
+.detail-back-row{
+  position:absolute;top:1.5rem;left:0;right:0;z-index:2;
+}
+.back-btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(13,27,42,.6);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.2);color:var(--white);
+  padding:.55rem 1.1rem;border-radius:50px;
+  font-size:.875rem;font-weight:600;cursor:pointer;
+  transition:var(--transition);
+}
+.back-btn:hover{background:rgba(13,27,42,.8)}
+.detail-badge-row{
+  position:absolute;bottom:1.5rem;left:0;right:0;z-index:2;
+}
+.detail-badges{display:flex;gap:.5rem;flex-wrap:wrap}
+
+.detail-body{padding:2.5rem 0 5rem}
+.detail-grid{
+  display:grid;grid-template-columns:1fr 340px;
+  gap:2rem;align-items:start;
+}
+
+/* Left column */
+.detail-price{
+  font-family:'Playfair Display',serif;
+  font-size:2.8rem;font-weight:800;
+  color:var(--navy);letter-spacing:-1px;margin-bottom:.35rem;
+}
+.detail-title{
+  font-size:1.5rem;font-weight:700;margin-bottom:.5rem;
+}
+.detail-loc{
+  display:flex;align-items:center;gap:6px;
+  color:var(--text-2);font-size:.95rem;margin-bottom:2rem;
+}
+.detail-loc i{color:var(--teal)}
+
+.detail-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--border);
+  border:1px solid var(--border);border-radius:var(--r);
+  overflow:hidden;margin-bottom:2rem;
+}
+.detail-stat{
+  background:var(--white);padding:1.25rem;text-align:center;
+}
+.detail-stat-val{font-size:1.4rem;font-weight:800;color:var(--navy)}
+.detail-stat-label{font-size:.75rem;color:var(--text-3);text-transform:uppercase;letter-spacing:.5px;margin-top:.25rem}
+
+.section-block{margin-bottom:2rem}
+.section-block h3{
+  font-size:1.05rem;font-weight:700;margin-bottom:1rem;
+  display:flex;align-items:center;gap:.5rem;color:var(--navy);
+}
+.section-block h3 i{color:var(--teal);font-size:.9rem}
+.desc-text{color:var(--text-2);line-height:1.8;font-size:.95rem}
+.amenities-wrap{display:flex;flex-wrap:wrap;gap:.5rem}
+
+/* Right column: contact card */
+.contact-card{
+  background:var(--white);border-radius:var(--r);
+  border:1px solid var(--border);box-shadow:var(--shadow);
+  padding:1.75rem;position:sticky;top:calc(var(--header-h) + 1.5rem);
+}
+.agent-row{
+  display:flex;align-items:center;gap:.9rem;
+  margin-bottom:1.5rem;padding-bottom:1.5rem;
+  border-bottom:1px solid var(--border);
+}
+.agent-avatar{
+  width:52px;height:52px;border-radius:50%;
+  background:linear-gradient(135deg,var(--teal),#00c5b5);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;font-weight:700;color:var(--white);
+  flex-shrink:0;
+}
+.agent-name{font-weight:700;font-size:.95rem;margin-bottom:.15rem}
+.agent-sub{font-size:.78rem;color:var(--text-3)}
+
+.contact-field{
+  margin-bottom:1rem;
+}
+.contact-field label{
+  display:block;font-size:.72rem;font-weight:700;
+  color:var(--text-3);text-transform:uppercase;letter-spacing:.6px;
+  margin-bottom:.35rem;
+}
+.contact-field input,
+.contact-field textarea{
+  width:100%;padding:.65rem .9rem;
+  border:1.5px solid var(--border);border-radius:var(--r-sm);
+  font-family:inherit;font-size:.875rem;color:var(--text);
+  transition:var(--transition);resize:none;
+}
+.contact-field input:focus,
+.contact-field textarea:focus{
+  outline:none;border-color:var(--teal);
+  box-shadow:0 0 0 3px rgba(0,168,150,.12);
+}
+.contact-meta{
+  display:flex;flex-direction:column;gap:.5rem;
+  margin-top:1.25rem;padding-top:1.25rem;
+  border-top:1px solid var(--border);
+}
+.contact-meta-row{
+  display:flex;align-items:center;gap:.6rem;
+  font-size:.85rem;color:var(--text-2);
+}
+.contact-meta-row i{color:var(--teal);width:16px;text-align:center}
+
+/* ── GALLERY STRIP ───────────────────────────────────── */
+.gallery-strip{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:.5rem;margin-bottom:2rem;
+}
+.gallery-thumb{
+  height:90px;border-radius:8px;
+  background-size:cover;background-position:center;
+  border:2px solid transparent;cursor:pointer;transition:var(--transition);
+  opacity:.65;
+}
+.gallery-thumb:hover{opacity:1;border-color:var(--teal)}
+
+/* ── FEATURES TABLE ──────────────────────────────────── */
+.feat-table{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:.5rem;
+}
+.feat-row{
+  display:flex;align-items:center;gap:.6rem;
+  padding:.6rem .8rem;border-radius:var(--r-sm);
+  background:var(--cream);font-size:.85rem;color:var(--text-2);
+}
+.feat-row i{color:var(--teal);font-size:.8rem;width:14px;text-align:center}
+
+/* ── TOAST ───────────────────────────────────────────── */
+.toast-wrap{
+  position:fixed;bottom:1.5rem;right:1.5rem;
+  z-index:9999;display:flex;flex-direction:column;gap:.5rem;
+}
+.toast{
+  display:flex;align-items:center;gap:10px;
+  background:var(--navy);color:var(--white);
+  padding:.9rem 1.25rem;border-radius:var(--r);
+  box-shadow:var(--shadow-lg);font-size:.875rem;font-weight:500;
+  border-left:3px solid var(--teal);
+  animation:toastIn .25s ease;max-width:300px;
+}
+@keyframes toastIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}
+.toast i{color:var(--teal)}
+
+/* ── FOOTER УПРОЩЕН ──────────────────────────────────── */
+footer{
+  background:var(--navy);color:var(--white);padding:3rem 0 2rem;
+  text-align:center;
+}
+
+/* ── MOBILE ──────────────────────────────────────────── */
+@media(max-width:900px){
+  .detail-grid{grid-template-columns:1fr}
+  .contact-card{position:static}
+}
+@media(max-width:768px){
+  nav,.header-actions .lang-wrap,.header-actions .currency-sel{display:none}
+  .mobile-toggle{display:block}
+  nav.open{
+    display:flex;flex-direction:column;gap:.25rem;
+    position:fixed;top:var(--header-h);left:0;right:0;bottom:0;
+    background:rgba(13,27,42,.98);padding:1.5rem;
+    overflow-y:auto;z-index:800;
+  }
+  nav.open a{font-size:1.1rem;padding:.75rem 1rem}
+  .filters{grid-template-columns:1fr 1fr;gap:.6rem}
+  .filters .filter-group:last-child{grid-column:1/-1}
+  .prop-grid{grid-template-columns:1fr}
+  .hero-stats{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .hero-stat{border-right:none;border-bottom:1px solid rgba(255,255,255,.1)}
+  .hero-stat:nth-child(even){border-left:1px solid rgba(255,255,255,.1)}
+  .detail-hero{height:280px}
+  .detail-price{font-size:2rem}
+  .detail-stats{grid-template-columns:repeat(3,1fr)}
+  .gallery-strip{grid-template-columns:repeat(3,1fr)}
+  .feat-table{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .hero h1{font-size:2rem}
+  .hero-stats{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="container">
+    <div class="header-inner">
+      <a href="#" class="logo" onclick="goHome()">
+        <div class="logo-mark"><i class="fas fa-building"></i></div>
+        My Armar
+      </a>
+
+      <nav id="nav">
+        <a href="#" onclick="goHome();return false" id="nav-home">Գլխավոր</a>
+        <a href="#" onclick="filterNav('apartment');return false">Բնակարաններ</a>
+        <a href="#" onclick="filterNav('house');return false">Առանձնատներ</a>
+        <a href="#" onclick="filterNav('commercial');return false">Կոմերցիոն</a>
+        <a href="#" onclick="filterNav('land');return false">Հողատարածք</a>
+      </nav>
+
+      <div class="header-actions">
+        <select class="currency-sel" id="currSel" onchange="setCurrency(this.value)">
+          <option value="USD">$ USD</option>
+          <option value="EUR">€ EUR</option>
+          <option value="AMD">֏ AMD</option>
+          <option value="RUB">₽ RUB</option>
+        </select>
+        <div class="lang-wrap">
+          <button class="lang-btn active" onclick="setLang('hy',this)">Հայ</button>
+          <button class="lang-btn" onclick="setLang('en',this)">EN</button>
+          <button class="lang-btn" onclick="setLang('ru',this)">РУС</button>
+        </div>
+        <button class="mobile-toggle" onclick="document.getElementById('nav').classList.toggle('open')">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- PAGE: HOME -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <i class="fas fa-map-marker-alt" style="color:var(--gold)"></i>
+          Պրեմիում Անշարժ Գույք Հայաստանում
+        </div>
+        <h1>Գտիր<br><em>Երազանքի</em>տունը<br>Երևանում</h1>
+        <p class="hero-sub">Բացահայտիր լավագույն անշարժ գույքը Հայաստանում: Բնակարաններ, առանձնատներ և կոմերցիոն տարածքներ:</p>
+        <div class="hero-ctas">
+          <button class="btn btn-teal" onclick="document.querySelector('.search-float').scrollIntoView({behavior:'smooth'})">
+            <i class="fas fa-search"></i> Որոնել Գույք
+          </button>
+        
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="hero-stat-n">50+</span>
+            <span class="hero-stat-l">Գույք</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-n">30+</span>
+            <span class="hero-stat-l">Հաճախորդ</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-n">Նոր</span>
+            <span class="hero-stat-l">Ընտանիք</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-n">24/7</span>
+            <span class="hero-stat-l">Աջակցություն</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEARCH -->
+  <div class="container search-float">
+    <div class="search-card">
+      <div class="search-label"><i class="fas fa-sliders-h"></i> Ֆիլտր</div>
+      <div class="filters">
+        <div class="filter-group">
+          <label>Գույքի տեսակ</label>
+          <select id="f-type">
+            <option value="all">Բոլորը</option>
+            <option value="apartment">Բնակարան</option>
+            <option value="house">Առանձնատուն</option>
+            <option value="commercial">Կոմերցիոն</option>
+            <option value="land">Հողատարածք</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Տարածաշրջան</label>
+          <select id="f-loc">
+            <option value="all">Բոլորը</option>
+            <option value="kentron">Կենտրոն</option>
+            <option value="arabkir">Արաբկիր</option>
+            <option value="avan">Ավան</option>
+            <option value="nor-nork">Նոր Նորք</option>
+            <option value="malatia-sebastia">Մալաթիա-Սեբաստիա</option>
+            <option value="shengavit">Շենգավիթ</option>
+            <option value="erebuni">Էրեբունի</option>
+            <option value="davtashen">Դավթաշեն</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Սենյակ</label>
+          <select id="f-rooms">
+            <option value="all">Բոլորը</option>
+            <option value="1">1 սենյակ</option>
+            <option value="2">2 սենյակ</option>
+            <option value="3">3 սենյակ</option>
+            <option value="4">4+ սենյակ</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Նվազ. գին</label>
+          <input type="number" id="f-min" placeholder="0">
+        </div>
+        <div class="filter-group">
+          <label>Առаվ. գին</label>
+          <input type="number" id="f-max" placeholder="∞">
+        </div>
+        <div class="filter-group">
+          <label>&nbsp;</label>
+          <button class="btn btn-teal" style="height:42px" onclick="runFilter()">
+            <i class="fas fa-search"></i> Որոնել
+          </button>
+        </div>
+      </div>
+      <div class="search-count" id="search-count"></div>
+    </div>
+  </div>
+
+  <!-- LISTINGS -->
+  <div class="container" style="padding-bottom:5rem">
+    <div class="section-head">
+      <h2>Առաջարկվող գույք</h2>
+      <span class="count" id="prop-count">6 հայտ</span>
+    </div>
+    <div class="prop-grid" id="prop-grid"></div>
+  </div>
+
+</div><!-- /page-home -->
+
+
+<!-- PAGE: DETAIL -->
+<div id="page-detail" class="page">
+  <div class="detail-hero" id="detail-hero">
+    <div class="detail-hero-overlay"></div>
+    <div class="detail-back-row">
+      <div class="container">
+        <button class="back-btn" onclick="goHome()">
+          <i class="fas fa-arrow-left"></i> Վերադառնալ
+        </button>
+      </div>
+    </div>
+    <div class="detail-badge-row">
+      <div class="container">
+        <div class="detail-badges" id="detail-badges"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container detail-body">
+    <div class="detail-grid">
+
+      <!-- LEFT -->
+      <div>
+        <div class="detail-price" id="detail-price"></div>
+        <div class="detail-title" id="detail-title"></div>
+        <div class="detail-loc"><i class="fas fa-map-marker-alt"></i><span id="detail-loc"></span></div>
+
+        <!-- Thumbnail gallery -->
+        <div class="gallery-strip" id="detail-gallery"></div>
+
+        <!-- Key stats -->
+        <div class="detail-stats" id="detail-stats"></div>
+
+        <!-- Description -->
+        <div class="section-block" style="margin-top:2rem">
+          <h3><i class="fas fa-align-left"></i> Նկարագրություն</h3>
+          <p class="desc-text" id="detail-desc"></p>
+        </div>
+
+        <!-- Amenities -->
+        <div class="section-block">
+          <h3><i class="fas fa-check-circle"></i> Հարմարություններ</h3>
+          <div class="amenities-wrap" id="detail-amenities"></div>
+        </div>
+
+        <!-- Full feature table -->
+        <div class="section-block">
+          <h3><i class="fas fa-list"></i> Մանրամասն</h3>
+          <div class="feat-table" id="detail-feats"></div>
+        </div>
+      </div>
+
+      
+
+<!-- FOOTER УПРОЩЕН (БЕЗ ССЫЛОК О КОМПАНИИ) -->
+<footer>
+  <div class="container">
+    <div class="logo" style="justify-content:center;margin-bottom:1.5rem; color: var(--white);">
+      <div class="logo-mark"><i class="fas fa-building"></i></div>
+      My Armar
+    </div>
+    <div style="display:flex;justify-content:center;gap:.75rem;margin-bottom:2rem">
+      <a href="#" style="width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.6);text-decoration:none;transition:var(--transition)" onmouseover="this.style.borderColor='var(--teal)';this.style.color='var(--teal)'" onmouseout="this.style.borderColor='rgba(255,255,255,.2)';this.style.color='rgba(255,255,255,.6)'"><i class="fab fa-facebook"></i></a>
+      <a href="#" style="width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.6);text-decoration:none" onmouseover="this.style.borderColor='var(--teal)';this.style.color='var(--teal)'" onmouseout="this.style.borderColor='rgba(255,255,255,.2)';this.style.color='rgba(255,255,255,.6)'"><i class="fab fa-instagram"></i></a>
+      <a href="#" style="width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.6);text-decoration:none" onmouseover="this.style.borderColor='var(--teal)';this.style.color='var(--teal)'" onmouseout="this.style.borderColor='rgba(255,255,255,.2)';this.style.color='rgba(255,255,255,.6)'"><i class="fab fa-linkedin"></i></a>
+      <a href="#" style="width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.6);text-decoration:none" onmouseover="this.style.borderColor='var(--teal)';this.style.color='var(--teal)'" onmouseout="this.style.borderColor='rgba(255,255,255,.2)';this.style.color='rgba(255,255,255,.6)'"><i class="fab fa-youtube"></i></a>
+    </div>
+    <p style="color:rgba(255,255,255,.35);font-size:.8rem">© 2026 My Armar</p>
+  </div>
+</footer>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-wrap" id="toasts"></div>
+
+<script>
+/* ── DATA ─────────────────────────────────────────────── */
+const PROPS = [
+  {
+    id:1,
+    titleHy:"Ժամանակակից բնակարան Կենտրոնում",
+    titleEn:"Modern Apartment in Kentron",
+    titleRu:"Современная квартира в Кентроне",
+    type:"apartment",location:"kentron",rooms:2,
+    priceUSD:85000,priceEUR:78000,priceAMD:34000000,priceRUB:8500000,
+    beds:2,baths:1,area:85,floor:5,totalFloors:12,
+    descHy:"Գեղեցիկ վերանորոգված բնակարան Կենտրոնում: Մեծ պատուհաններ, լուսավոր սենյակներ, ժամանակակից խոհանոց: Մոտ բոլոր հարմարություններին, մետրոյի կայարանին: Ձայնամեկուսիչ պատուհաններ, տաք հատակ, ներդրված կահույք:",
+    descEn:"Beautifully renovated apartment in the Center. Large windows, bright rooms, modern kitchen. Close to all amenities, metro station. Soundproof windows, underfloor heating, built-in furniture.",
+    descRu:"Красиво отремонтированная квартира в Центре. Большие окна, светлые комнаты, современная кухня. Рядом все удобства, метро. Звукоизоляционные окна, теплый пол, встроенная мебель.",
+    image:"https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200&q=80",
+    images:[
+      "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&q=70",
+      "https://images.unsplash.com/photo-1484101403633-562f891dc89a?w=400&q=70",
+      "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=70",
+      "https://images.unsplash.com/photo-1565182999561-18d7dc61c393?w=400&q=70"
+    ],
+    status:"sale",
+    amenities:["Վերելակ","Ավտոկայանատեղ","Մարզասրահ","24/7 անվտանգություն","Մետրո","Ձայնամեկուսացում","Տաք հատակ","Ներդրված կահույք"]
+  },
+  {
+    id:2,
+    titleHy:"Շքեղ առանձնատուն Արաբկիրում",
+    titleEn:"Luxury House in Arabkir",
+    titleRu:"Роскошный дом в Арабкире",
+    type:"house",location:"arabkir",rooms:4,
+    priceUSD:250000,priceEUR:230000,priceAMD:100000000,priceRUB:25000000,
+    beds:4,baths:3,area:280,floor:2,totalFloors:2,
+    descHy:"Շքեղ առանձնատուն մեծ բակով, ավտոտնակով և լողավազանով: Հանգիստ թաղամաս, գեղեցիկ տեսարան դեպի Արարատ: Ամբողջությամբ կահավորված, պատրաստ է բնakarity: Ժամանակակից ճարտարապետություն, բարձրորակ նյութեր:",
+    descEn:"Luxury house with large yard, garage and pool. Quiet neighborhood, beautiful view of Ararat. Fully furnished, ready to move in. Modern architecture, premium materials.",
+    descRu:"Роскошный дом с большим двором, гаражом и бассейном. Тихий район, красивый вид на Арарат. Полностью меблирован, готов к заселению. Современная архитектура, материалы премиум класса.",
+    image:"https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1200&q=80",
+    images:[
+      "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=400&q=70",
+      "https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=400&q=70",
+      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400&q=70",
+      "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&q=70"
+    ],
+    status:"sale",
+    amenities:["Ավտոտնակ","Լողավազան","Մեծ բակ","Բուխարի","Արարատ տեսարան","Ոռոգման համակարգ","Անվտանգ ալarm"]
+  },
+  {
+    id:3,
+    titleHy:"Գրասենյակ Մալաթիայում",
+    titleEn:"Office in Malatia",
+    titleRu:"Офис в Малатии",
+    type:"commercial",location:"malatia-sebastia",rooms:3,
+    priceUSD:2800,priceEUR:2580,priceAMD:1120000,priceRUB:280000,
+    beds:0,baths:2,area:150,floor:3,totalFloors:5,
+    descHy:"Ժամանակակից գրասենյակային տարածք: Բարձր առաստաղներ, օդորակիչ, արագ ինտերնետ, ստորգետնյա ավտոկայանատեղ: Ամբողջովին կահավorված, open-space դասավ: Հուսալի ընկ., 24/7 անվ:",
+    descEn:"Modern office space. High ceilings, air conditioning, fast internet, underground parking. Fully equipped open-space layout. Reliable building, 24/7 security.",
+    descRu:"Современное офисное помещение. Высокие потолки, кондиционер, быстрый интернет, подземный паркинг. Полностью оборудованный open-space. Надежное здание, охрана 24/7.",
+    image:"https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=80",
+    images:[
+      "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=400&q=70",
+      "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=400&q=70",
+      "https://images.unsplash.com/photo-1497366412874-3415097a27e7?w=400&q=70",
+      "https://images.unsplash.com/photo-1462826303086-329426d1aef5?w=400&q=70"
+    ],
+    status:"rent",
+    amenities:["Օդorakich","Ինternet 1Gb","Ստorgtnya parking","Վerelak","Yelameqeits","Conferential senyak"]
+  },
+  {
+    id:4,
+    titleHy:"Ստուդիո բնակարան Ավanum",
+    titleEn:"Studio Apartment in Avan",
+    titleRu:"Студия в Аване",
+    type:"apartment",location:"avan",rooms:1,
+    priceUSD:45000,priceEUR:41000,priceAMD:18000000,priceRUB:4500000,
+    beds:1,baths:1,area:45,floor:8,totalFloors:14,
+    descHy:"Լuusavir studyo bnakaran geghecik tesaranov: Zamanakakic veranorugum, nor kahuyq: Bardzr hark, qaghaqapan tesaran: Lriv petakaveratsvel:",
+    descEn:"Bright studio apartment with beautiful view. Modern renovation, new furniture. High floor, city view. Fully equipped.",
+    descRu:"Светлая студия с красивым видом. Современный ремонт, новая мебель. Высокий этаж, вид на город. Полностью оборудована.",
+    image:"https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200&q=80",
+    images:[
+      "https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=400&q=70",
+      "https://images.unsplash.com/photo-1502672023488-70e25813eb80?w=400&q=70",
+      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400&q=70",
+      "https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=400&q=70"
+    ],
+    status:"sale",
+    amenities:["Վերելակ","Pahest","Qaghaq tesaran","Nor kahuyq","LVD apakiqner"]
+  },
+  {
+    id:5,
+    titleHy:"Ընտanekakan bna karanNor Norqum",
+    titleEn:"Family Apartment in Nor Nork",
+    titleRu:"Семейная квартира в Нор Норке",
+    type:"apartment",location:"nor-nork",rooms:3,
+    priceUSD:95000,priceEUR:87000,priceAMD:38000000,priceRUB:9500000,
+    beds:3,baths:2,area:110,floor:12,totalFloors:16,
+    descHy:"Mec yntanekakan bnakaran mankakin khaghaharavorov: Harmaravel dits, mot dprocner ev khanuter: Lriv veranorugvac, barc masnabazh: Mekanakutyun dprocnerel, kanataner:",
+    descEn:"Large family apartment with children's playground. Convenient location, close to schools and shops. Fully renovated, partial furniture. Kindergartens, schools nearby.",
+    descRu:"Большая семейная квартира с детской площадкой. Удобное расположение, рядом школы и магазины. Полностью отремонтирована, частичная мебель. Детские сады, школы рядом.",
+    image:"https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200&q=80",
+    images:[
+      "https://images.unsplash.com/photo-1519710164239-da123dc03ef4?w=400&q=70",
+      "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?w=400&q=70",
+      "https://images.unsplash.com/photo-1556020685-ae41abfc9365?w=400&q=70",
+      "https://images.unsplash.com/photo-1484154218962-a197022b5858?w=400&q=70"
+    ],
+    status:"sale",
+    amenities:["Mankakin khaghah","Parking","Verelak","Dprocner moty","Vcharashuk moty"]
+  },
+  {
+    id:6,
+    titleHy:"Arewtrayin taratsk Erebuniyum",
+    titleEn:"Commercial Space in Erebuni",
+    titleRu:"Коммерческое помещение в Эребуни",
+    type:"commercial",location:"erebuni",rooms:2,
+    priceUSD:3500,priceEUR:3200,priceAMD:1400000,priceRUB:350000,
+    beds:0,baths:1,area:200,floor:1,totalFloors:4,
+    descHy:"Mec arewtayin taratsk arajin gykhum: Mec tsutsakhegh, bars haghakheli, nor veranorugum: Ideal magasini, restorany ev grasenyaki hamar:",
+    descEn:"Large commercial space on the ground floor. Large showcase, high footfall, new renovation. Ideal for shop, restaurant, or office.",
+    descRu:"Большое коммерческое помещение на первом этаже. Большая витрина, высокая проходимость, новый ремонт. Идеально для магазина, ресторана или офиса.",
+    image:"https://images.unsplash.com/photo-1556761175-4b46a572b786?w=1200&q=80",
+    images:[
+      "https://images.unsplash.com/photo-1604328698692-f76ea9498e76?w=400&q=70",
+      "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?w=400&q=70",
+      "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&q=70",
+      "https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=400&q=70"
+    ],
+    status:"rent",
+    amenities:["Arajin gyukh","Tsutsakhegh","Oraqich","Pahest","Bars haghakheli"]
+  }
+];
+
+const LOC_NAMES = {
+  'kentron':'Կenrtron', 'arabkir':'Arabkir', 'avan':'Avan',
+  'nor-nork':'Nor Nork', 'malatia-sebastia':'Malatia-Sebastia',
+  'shengavit':'Shengavit', 'erebuni':'Erebuni', 'davtashen':'Davtashen'
+};
+
+const LOC_HY = {
+  'kentron':'Կենտրոն', 'arabkir':'Արաբկիր', 'avan':'Ավան',
+  'nor-nork':'Նոր Նորք', 'malatia-sebastia':'Մալաթիա Սեբաստիա',
+  'shengavit':'Շենգավիթ', 'erebuni':'Երեունի', 'davtashen':'Դավթաշեն'
+};
+
+const CURR_SYM = {USD:'$',EUR:'€',AMD:'֏',RUB:'₽'};
+const TYPE_HY  = {apartment:'Բնակարան',house:'Առանձնատուն',commercial:'Կոմերցիոն',land:'Հող'};
+const STATUS_HY= {sale:'Վաճառք',rent:'Վարձով'};
+
+let currency = 'USD';
+let lang = 'hy';
+let currentProps = [...PROPS];
+
+/* ── HELPERS ─────────────────────────────────────── */
+function price(p){
+  const key = 'price'+currency;
+  const n   = p[key];
+  const sym = CURR_SYM[currency];
+  if(currency==='AMD') return sym+' '+n.toLocaleString();
+  return sym+n.toLocaleString();
+}
+function title(p){return p['title'+lang.charAt(0).toUpperCase()+lang.slice(1)]||p.titleHy}
+function desc(p){ return p['desc' +lang.charAt(0).toUpperCase()+lang.slice(1)]||p.descHy}
+function locName(l){return LOC_HY[l]||l}
+
+/* ── RENDER CARDS ─────────────────────────────────── */
+function renderGrid(props){
+  const grid = document.getElementById('prop-grid');
+  document.getElementById('prop-count').textContent = props.length+' հայт';
+  currentProps = props;
+
+  if(!props.length){
+    grid.innerHTML=`<div class="empty"><i class="fas fa-building"></i><h3>Գuyq chi gtнvel</h3><p>Probir pokhokhel vor-non chavoranerum</p></div>`;
+    return;
+  }
+
+  grid.innerHTML = props.map(p=>`
+    <div class="prop-card" onclick="openDetail(${p.id})">
+      <div class="prop-img" style="background-image:url('${p.image}')">
+        <div class="prop-img-actions" onclick="event.stopPropagation()">
+          <button class="fav-btn" id="fav-${p.id}" onclick="toggleFav(event,${p.id})">
+            <i class="far fa-heart"></i>
+          </button>
+        </div>
+        <div class="prop-badge-wrap">
+          <span class="badge badge-${p.status}">${p.status==='sale'?'Vachark':'Vardzov'}</span>
+          <span class="badge" style="background:rgba(0,0,0,.45);color:#fff">${p.area} մ²</span>
+        </div>
+      </div>
+      <div class="prop-body">
+        <div class="prop-price">${price(p)}</div>
+        <div class="prop-title">${title(p)}</div>
+        <div class="prop-loc"><i class="fas fa-map-marker-alt"></i>${locName(p.location)}, Yerevan</div>
+        <div class="prop-feats">
+          <span class="feat"><i class="fas fa-door-open"></i>${p.rooms} sen.</span>
+          ${p.beds>0?`<span class="feat"><i class="fas fa-bed"></i>${p.beds} nnj.</span>`:''}
+          <span class="feat"><i class="fas fa-bath"></i>${p.baths} log.</span>
+          <span class="feat"><i class="fas fa-layer-group"></i>${p.floor}/${p.totalFloors} hark</span>
+        </div>
+        <div class="prop-footer">
+          <button class="btn btn-primary" style="flex:1;font-size:.82rem" onclick="openDetail(${p.id});event.stopPropagation()">
+            <i class="fas fa-eye"></i> Manramaser
+          </button>
+          <button class="btn btn-outline" style="font-size:.82rem" onclick="event.stopPropagation();showToast('Kpvors tarbyerv mej')">
+            <i class="fas fa-phone"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ── DETAIL PAGE ─────────────────────────────────── */
+function openDetail(id){
+  const p = PROPS.find(x=>x.id===id);
+  if(!p) return;
+
+  // hero image
+  document.getElementById('detail-hero').style.backgroundImage=`url('${p.image}')`;
+
+  // badges
+  document.getElementById('detail-badges').innerHTML=`
+    <span class="badge badge-${p.status}">${p.status==='sale'?'Vachark':'Vardzov'}</span>
+    <span class="badge" style="background:rgba(255,255,255,.2);color:#fff">${TYPE_HY[p.type]||p.type}</span>
+    <span class="badge" style="background:rgba(255,255,255,.2);color:#fff"><i class="fas fa-map-marker-alt"></i> ${locName(p.location)}</span>
+  `;
+
+  document.getElementById('detail-price').textContent = price(p);
+  document.getElementById('detail-title').textContent = title(p);
+  document.getElementById('detail-loc').textContent   = locName(p.location)+', Yerevan, Hayastan';
+  document.getElementById('detail-desc').textContent  = desc(p);
+
+  // gallery
+  const galleryImgs = [p.image,...(p.images||[])].slice(0,4);
+  document.getElementById('detail-gallery').innerHTML = galleryImgs.map(img=>`
+    <div class="gallery-thumb" style="background-image:url('${img}')"
+      onclick="document.getElementById('detail-hero').style.backgroundImage=\"url('${img}')\""
+    ></div>
+  `).join('');
+
+  // stats
+  document.getElementById('detail-stats').innerHTML=`
+    <div class="detail-stat"><div class="detail-stat-val">${p.area} մ²</div><div class="detail-stat-label">Makeres</div></div>
+    <div class="detail-stat"><div class="detail-stat-val">${p.rooms}</div><div class="detail-stat-label">Senyak</div></div>
+    <div class="detail-stat"><div class="detail-stat-val">${p.floor}/${p.totalFloors}</div><div class="detail-stat-label">Hark</div></div>
+    ${p.beds>0?`<div class="detail-stat"><div class="detail-stat-val">${p.beds}</div><div class="detail-stat-label">Nnjasar</div></div>`:''}
+    <div class="detail-stat"><div class="detail-stat-val">${p.baths}</div><div class="detail-stat-label">Logaran</div></div>
+    <div class="detail-stat"><div class="detail-stat-val">${p.status==='sale'?'Vachark':'Vardzov'}</div><div class="detail-stat-label">Karakayitsk</div></div>
+  `;
+
+  // amenities
+  document.getElementById('detail-amenities').innerHTML =
+    p.amenities.map(a=>`<span class="tag"><i class="fas fa-check" style="color:var(--teal);font-size:.65rem"></i>${a}</span>`).join('');
+
+  // feature table
+  const feats = [
+    {i:'fas fa-building',l:'Gyuyqy tesaky',v:TYPE_HY[p.type]||p.type},
+    {i:'fas fa-map-marker-alt',l:'Taratashrrjan',v:locName(p.location)},
+    {i:'fas fa-layer-group',l:'Hark',v:`${p.floor} / ${p.totalFloors}`},
+    {i:'fas fa-ruler-combined',l:'Makeres',v:`${p.area} մ²`},
+    {i:'fas fa-door-open',l:'Senyakneri qty',v:p.rooms},
+    {i:'fas fa-bath',l:'Logaran',v:p.baths},
+  ];
+  if(p.beds>0) feats.push({i:'fas fa-bed',l:'Nnjasar',v:p.beds});
+  document.getElementById('detail-feats').innerHTML =
+    feats.map(f=>`<div class="feat-row"><i class="${f.i}"></i><span style="color:var(--text-3);min-width:110px">${f.l}</span><strong>${f.v}</strong></div>`).join('');
+
+  showPage('detail');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ── PAGE SWITCHER ───────────────────────────────── */
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+}
+function goHome(){
+  showPage('home');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ── NAV FILTER ──────────────────────────────────── */
+function filterNav(type){
+  goHome();
+  const sel = document.getElementById('f-type');
+  if(sel) sel.value = type==='all'?'all':type;
+  setTimeout(runFilter,100);
+}
+
+/* ── FILTER ──────────────────────────────────────── */
+function runFilter(){
+  const type    = document.getElementById('f-type').value;
+  const loc     = document.getElementById('f-loc').value;
+  const rooms   = document.getElementById('f-rooms').value;
+  const minP    = parseFloat(document.getElementById('f-min').value)||0;
+  const maxPv   = document.getElementById('f-max').value;
+  const maxP    = maxPv?parseFloat(maxPv):Infinity;
+  const key     = 'price'+currency;
+
+  const res = PROPS.filter(p=>{
+    if(type!=='all'&&p.type!==type) return false;
+    if(loc!=='all'&&p.location!==loc) return false;
+    if(rooms!=='all'){
+      if(rooms==='4'&&p.rooms<4) return false;
+      if(rooms!=='4'&&p.rooms!==parseInt(rooms)) return false;
+    }
+    if(p[key]<minP||p[key]>maxP) return false;
+    return true;
+  });
+
+  renderGrid(res);
+  const el = document.getElementById('search-count');
+  el.textContent = res.length? `✓ Gtнvel e ${res.length} gyuyq` : '✗ Gyuyq chi gtнvel';
+  setTimeout(()=>el.textContent='',3000);
+}
+
+/* ── CURRENCY / LANG ─────────────────────────────── */
+function setCurrency(c){
+  currency = c;
+  renderGrid(currentProps);
+  showToast('Arzuyty pokhokhvel ' + c);
+}
+function setLang(l,btn){
+  lang = l;
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderGrid(currentProps);
+}
+
+/* ── FAVOURITES ──────────────────────────────────── */
+const favs = new Set();
+function toggleFav(e,id){
+  e.stopPropagation();
+  const btn = document.getElementById('fav-'+id);
+  const ico = btn.querySelector('i');
+  if(favs.has(id)){
+    favs.delete(id);
+    ico.className='far fa-heart';
+    btn.classList.remove('active');
+    showToast('Hertasvets entrvyalneric');
+  } else {
+    favs.add(id);
+    ico.className='fas fa-heart';
+    btn.classList.add('active');
+    showToast('❤ Avlelatsvets entrvyalner');
+  }
+}
+
+/* ── CONTACT ─────────────────────────────────────── */
+function sendInquiry(){
+  showToast('✓ Dzyer hartsume ugharkvats e! Menk kap kkhanateink shuton:');
+}
+
+/* ── TOAST ───────────────────────────────────────── */
+function showToast(msg){
+  const wrap = document.getElementById('toasts');
+  const t    = document.createElement('div');
+  t.className='toast';
+  t.innerHTML=`<i class="fas fa-check-circle"></i> ${msg}`;
+  wrap.appendChild(t);
+  setTimeout(()=>{t.style.opacity='0';t.style.transition='opacity .3s';setTimeout(()=>t.remove(),300)},2800);
+}
+
+/* ── INIT ────────────────────────────────────────── */
+renderGrid(PROPS);
+</script>
+</body>
+</html>
+
